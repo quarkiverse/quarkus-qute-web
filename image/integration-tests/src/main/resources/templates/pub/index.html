@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+{#img '/images/photo.png' preset='thumb' alt='A photo' data-test='thumb'/}
+{#img '/images/photo.png' preset='dual' data-test='dual'/}
+{#img '/images/logo.svg' data-test='vector'/}
+<div id="path">{img:path('/images/photo.png', 'thumb')}</div>
+</body>
+</html>
