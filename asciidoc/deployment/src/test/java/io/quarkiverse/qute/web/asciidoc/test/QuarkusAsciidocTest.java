@@ -21,6 +21,11 @@ public class QuarkusAsciidocTest {
                 public Map<String, String> attributes() {
                     return Map.of();
                 }
+
+                @Override
+                public Map<String, String> parserAttributes() {
+                    return Map.of();
+                }
             }));
 
     @Test

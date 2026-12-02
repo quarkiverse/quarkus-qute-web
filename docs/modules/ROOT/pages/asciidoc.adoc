@@ -33,6 +33,10 @@ A paragraph with *AsciiDoc* markup.
 
 Attributes can be passed to the section, for example `{#asciidoc attributes=myAttributes}`, and set for every document with `quarkus.asciidoc.attributes.<name>=<value>`.
 
+The attributes of the parser, which change how the AsciiDoc is read instead of how it is rendered, are set for every document with `quarkus.asciidoc.parser-attributes.<name>=<value>`.
+For example, `quarkus.asciidoc.parser-attributes.callout-mismatch=ignore` keeps a code block whose callout markers do not match the callout list after it, instead of failing the page.
+See the https://github.com/yupiik/tools-maven-plugin/blob/master/_documentation/src/main/minisite/content/asciidoc-java-syntax.adoc[parser attributes of the Yupiik AsciiDoc parser].
+
 == Customization
 
 Two CDI beans customize the conversion, the AsciiDoc counterparts of a tree processor and of a custom converter.

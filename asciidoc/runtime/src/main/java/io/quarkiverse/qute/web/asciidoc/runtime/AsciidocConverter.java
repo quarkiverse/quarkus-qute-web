@@ -29,7 +29,7 @@ import io.yupiik.asciidoc.renderer.html.AsciidoctorLikeHtmlRenderer.Configuratio
 @Singleton
 public class AsciidocConverter {
 
-    private final Parser parser = new Parser();
+    private final Parser parser;
     private static final ContentResolver EMPTY_CONTENT_RESOLVER = (ref, encoding) -> Optional.empty();
     // the renderer used when the application has no AsciidocRendererFactory bean
     private static final AsciidocRendererFactory DEFAULT_RENDERER_FACTORY = context -> new AsciidoctorLikeHtmlRenderer(
@@ -52,6 +52,7 @@ public class AsciidocConverter {
     public AsciidocConverter(AsciidocConfig config, List<AsciidocDocumentProcessor> processors,
             AsciidocRendererFactory rendererFactory) {
         this.config = config;
+        this.parser = new Parser(config.parserAttributes());
         this.processors = List.copyOf(processors);
         this.rendererFactory = Objects.requireNonNullElse(rendererFactory, DEFAULT_RENDERER_FACTORY);
     }

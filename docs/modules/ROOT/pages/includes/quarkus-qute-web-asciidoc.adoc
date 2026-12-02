@@ -32,5 +32,29 @@ endif::add-copy-button-to-env-var[]
 |Map<String,String>
 |
 
+a|icon:lock[title=Fixed at build time] [[quarkus-qute-web-asciidoc_quarkus-asciidoc-parser-attributes-attributes]] [.property-path]##link:#quarkus-qute-web-asciidoc_quarkus-asciidoc-parser-attributes-attributes[`quarkus.asciidoc.parser-attributes."attributes"`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.asciidoc.parser-attributes."attributes"+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Defines the attributes of the parser, applied to every document.
+
+They change how the AsciiDoc is read, as opposed to `quarkus.asciidoc.attributes` which are the attributes of the document and its rendering. A parser attribute can be set in a document too, except those read only once by the parser, such as `include-extension-<extension>-maxdepth`, which only work here.
+
+For example `quarkus.asciidoc.parser-attributes.callout-mismatch=ignore` keeps a code block whose callout markers do not match the callout list after it, instead of failing. See the documentation of the parser for the list of attributes.
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ASCIIDOC_PARSER_ATTRIBUTES__ATTRIBUTES_+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ASCIIDOC_PARSER_ATTRIBUTES__ATTRIBUTES_+++`
+endif::add-copy-button-to-env-var[]
+--
+|Map<String,String>
+|
+
 |===
 
