@@ -7,12 +7,12 @@ import org.jboss.shrinkwrap.api.asset.StringAsset;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 public class HttpNamespaceTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest config = new QuarkusUnitTest().withApplicationRoot(root -> {
+    static final QuarkusExtensionTest config = new QuarkusExtensionTest().withApplicationRoot(root -> {
         root.addAsResource(new StringAsset(
                 "{http:request.path} Hello {http:param('name','foo')}! {http:param('age')}"),
                 "templates/pub/hello.txt")

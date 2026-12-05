@@ -10,12 +10,12 @@ import io.quarkus.builder.BuildContext;
 import io.quarkus.builder.BuildStep;
 import io.quarkus.builder.BuildStepBuilder;
 import io.quarkus.qute.deployment.TemplatePathBuildItem;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 public class BuildItemTemplateTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest config = new QuarkusUnitTest().withEmptyApplication()
+    static final QuarkusExtensionTest config = new QuarkusExtensionTest().withEmptyApplication()
             .addBuildChainCustomizer(buildChainBuilder -> {
                 final BuildStepBuilder stepBuilder = buildChainBuilder.addBuildStep(new BuildStep() {
                     @Override

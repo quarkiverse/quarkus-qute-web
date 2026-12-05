@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.quarkus.qute.Engine;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 /**
  * Indented AsciiDoc content with Windows line endings, as in a template checked out on Windows, keeps its paragraphs.
@@ -17,7 +17,7 @@ import io.quarkus.test.QuarkusUnitTest;
 public class QuteAsciidocCrlfTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest quarkusApp = new QuarkusUnitTest()
+    static final QuarkusExtensionTest quarkusApp = new QuarkusExtensionTest()
             .withApplicationRoot(app -> app
                     .addAsResource(new StringAsset("{#ascii}\r\n    First line\r\n    of one paragraph.\r\n\r\n"
                             + "    Second paragraph.\r\n{/ascii}"), "templates/crlf.txt"));

@@ -9,7 +9,7 @@ import org.jboss.shrinkwrap.api.asset.StringAsset;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.vertx.ext.web.Router;
 
 public class CustomRouteOrderTest {
@@ -17,7 +17,7 @@ public class CustomRouteOrderTest {
     static int TEST_ORDER = 50_000;
 
     @RegisterExtension
-    static final QuarkusUnitTest config = new QuarkusUnitTest().withApplicationRoot(root -> {
+    static final QuarkusExtensionTest config = new QuarkusExtensionTest().withApplicationRoot(root -> {
         root
                 .addAsResource(new StringAsset(
                         "BAZ!"),

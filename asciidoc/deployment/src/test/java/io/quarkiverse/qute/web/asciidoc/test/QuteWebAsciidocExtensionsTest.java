@@ -10,12 +10,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.quarkus.qute.Engine;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 public class QuteWebAsciidocExtensionsTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest quarkusApp = new QuarkusUnitTest()
+    static final QuarkusExtensionTest quarkusApp = new QuarkusExtensionTest()
             .withApplicationRoot(
                     app -> app
                             .addAsResource(new StringAsset("{data.asciidocify}"), "templates/foo.txt")

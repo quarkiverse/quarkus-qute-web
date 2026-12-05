@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.quarkus.qute.Engine;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 /**
  * A CommonMark {@link Extension} bean is added to the parser and the renderer next to the built-in extensions, here one
@@ -25,7 +25,7 @@ import io.quarkus.test.QuarkusUnitTest;
 public class QuteWebMarkdownExtensionBeanTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest quarkusApp = new QuarkusUnitTest()
+    static final QuarkusExtensionTest quarkusApp = new QuarkusExtensionTest()
             .withApplicationRoot(app -> app
                     .addClasses(LeadParagraphExtension.class)
                     .addAsResource(new StringAsset("{#markdown}# Qute\n\nHello *Qute*{/markdown}"),

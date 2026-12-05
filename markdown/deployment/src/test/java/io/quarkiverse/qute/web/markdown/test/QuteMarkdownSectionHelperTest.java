@@ -10,12 +10,12 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import io.quarkiverse.qute.web.markdown.runtime.AutolinkConfiguration;
 import io.quarkiverse.qute.web.markdown.runtime.HeadingAnchorConfiguration;
 import io.quarkus.qute.Template;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 public class QuteMarkdownSectionHelperTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest quarkusApp = new QuarkusUnitTest()
+    static final QuarkusExtensionTest quarkusApp = new QuarkusExtensionTest()
             .withApplicationRoot(
                     app -> app
                             .addClasses(AutolinkConfiguration.class, HeadingAnchorConfiguration.class)

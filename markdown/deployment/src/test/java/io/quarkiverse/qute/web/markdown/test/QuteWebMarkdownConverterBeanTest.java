@@ -10,7 +10,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.quarkiverse.qute.web.markdown.runtime.MdConverter;
 import io.quarkus.qute.Engine;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 /**
  * An {@link MdConverter} bean of the application replaces the CommonMark converter, for the section and for the
@@ -19,7 +19,7 @@ import io.quarkus.test.QuarkusUnitTest;
 public class QuteWebMarkdownConverterBeanTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest quarkusApp = new QuarkusUnitTest()
+    static final QuarkusExtensionTest quarkusApp = new QuarkusExtensionTest()
             .withApplicationRoot(app -> app
                     .addClasses(SourceConverter.class)
                     .addAsResource(new StringAsset("{#markdown}# Qute{/markdown}"), "templates/converter.txt")

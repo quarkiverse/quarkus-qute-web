@@ -9,13 +9,13 @@ import org.jboss.shrinkwrap.api.asset.StringAsset;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.vertx.ext.web.Router;
 
 public class FailureTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest config = new QuarkusUnitTest().withApplicationRoot(root -> {
+    static final QuarkusExtensionTest config = new QuarkusExtensionTest().withApplicationRoot(root -> {
         root.addClass(ErrorHandler.class)
                 .addAsResource(new StringAsset(
                         "Hello {name}!"),

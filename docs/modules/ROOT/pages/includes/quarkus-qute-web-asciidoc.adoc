@@ -7,7 +7,7 @@ h|[.header-title]##Configuration property##
 h|Type
 h|Default
 
-a|icon:lock[title=Fixed at build time] [[quarkus-qute-web-asciidoc_quarkus-asciidoc-attributes-attributes]] [.property-path]##link:#quarkus-qute-web-asciidoc_quarkus-asciidoc-attributes-attributes[`quarkus.asciidoc.attributes."attributes"`]##
+a|icon:lock[title=Fixed at build time] [[quarkus-qute-web-asciidoc_quarkus-asciidoc-attributes-attributes]] [.property-path]##link:#quarkus-qute-web-asciidoc_quarkus-asciidoc-attributes-attributes[`+++quarkus.asciidoc.attributes."attributes"+++`]##
 ifdef::add-copy-button-to-config-props[]
 config_property_copy_button:+++quarkus.asciidoc.attributes."attributes"+++[]
 endif::add-copy-button-to-config-props[]
@@ -19,7 +19,7 @@ Defines the Asciidoc attributes to be applied during rendering.
 
 Default values:
 
- - `noheader=true`
+ * `noheader=true`
 
 
 ifdef::add-copy-button-to-env-var[]
