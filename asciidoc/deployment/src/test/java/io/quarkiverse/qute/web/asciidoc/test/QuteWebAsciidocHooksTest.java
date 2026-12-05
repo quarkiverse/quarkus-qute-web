@@ -18,7 +18,7 @@ import io.quarkiverse.qute.web.asciidoc.runtime.AsciidocDocumentProcessor;
 import io.quarkiverse.qute.web.asciidoc.runtime.AsciidocRendererFactory;
 import io.quarkiverse.qute.web.asciidoc.runtime.AsciidocRenderingContext;
 import io.quarkus.qute.Engine;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.yupiik.asciidoc.model.Body;
 import io.yupiik.asciidoc.model.Document;
 import io.yupiik.asciidoc.model.Element;
@@ -36,7 +36,7 @@ import io.yupiik.asciidoc.renderer.html.AsciidoctorLikeHtmlRenderer;
 public class QuteWebAsciidocHooksTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest quarkusApp = new QuarkusUnitTest()
+    static final QuarkusExtensionTest quarkusApp = new QuarkusExtensionTest()
             .withApplicationRoot(app -> app
                     .addClasses(FirstProcessor.class, SecondProcessor.class, SiteRendererFactory.class)
                     .addAsResource(new StringAsset("{#ascii}A tooltip:term[its definition] here.{/ascii}"),

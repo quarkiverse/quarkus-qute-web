@@ -11,12 +11,12 @@ import io.quarkiverse.qute.web.deployment.QuteWebTemplateBuildItem;
 import io.quarkus.builder.BuildContext;
 import io.quarkus.builder.BuildStep;
 import io.quarkus.builder.BuildStepBuilder;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 public class LinkedTemplateTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest config = new QuarkusUnitTest().withApplicationRoot(root -> {
+    static final QuarkusExtensionTest config = new QuarkusExtensionTest().withApplicationRoot(root -> {
         root.addAsResource(new StringAsset(
                 "Hello {name ?: 'world'}!"),
                 "templates/pub/hello.txt");
